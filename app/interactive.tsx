@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { AdminPreview, TrioPreview } from "./project-previews";
 
 export function Clock() {
   const [time, setTime] = useState("");
@@ -37,16 +38,16 @@ export function ThemeSwitch() {
 }
 
 function Modal({ trigger, title, children, label, kind }: {
-  trigger: ReactNode; title: string; children: ReactNode; label: string; kind: "linux" | "james";
+  trigger: ReactNode; title: string; children: ReactNode; label: string; kind: "linux" | "james" | "admin" | "trio";
 }) {
   const modal = useRef<HTMLDialogElement>(null);
   const [loaded, setLoaded] = useState(false);
   return <>
-    <button className={kind} aria-label={label} aria-haspopup="dialog"
+    <button className={"project-open " + kind} aria-label={label} aria-haspopup="dialog"
       onClick={() => { setLoaded(true); modal.current?.showModal(); }}>
       {trigger}
     </button>
-    <dialog ref={modal} className={kind === "linux" ? "gallery" : "overview"} aria-label={title}
+    <dialog ref={modal} className={kind === "linux" ? "gallery" : kind === "trio" ? "trio-dialog" : "overview"} aria-label={title}
       onClick={e => { if (e.target === e.currentTarget) modal.current?.close(); }}>
       <div className="panel">
         <div className="dialog-head">
@@ -105,7 +106,7 @@ export function Projects() {
             <img src="/jamesalgo.svg" width="208" height="116" alt=""/>
             <span className="wordmark">James<span>Algo</span></span>
           </span>
-          <span className="project-title">JamesAlgo <span>↗</span></span>
+          <span className="project-title">JamesAlgo <span>Overview ↗</span></span>
         </>}>
         <div className="tech">Private project · XAU/USD</div>
         <p>JamesAlgo analyzes the price of gold in US dollars and uses AI to generate trading signals.</p>
@@ -119,12 +120,39 @@ export function Projects() {
       <div className="tech">Next.js · Supabase · Render · Vercel</div>
     </article>
     <article>
+      <Modal title="James Admin AI" kind="admin" label="Try the James Admin AI inbox demo"
+        trigger={<>
+          <span className="cover" aria-hidden="true">
+            <img src="/admin.svg" width="208" height="116" alt=""/>
+          </span>
+          <span className="project-title">James Admin AI <span>Try demo ↗</span></span>
+        </>}>
+        <AdminPreview/>
+      </Modal>
+      <p>A messaging dashboard that groups similar questions, previews saved replies, and helps prevent duplicate messages.</p>
+      <div className="tech">Telegram · Supabase · Netlify</div>
+    </article>
+    <article>
+      <Modal title="TRIO+" kind="trio" label="Explore TRIO+ game screens"
+        trigger={<>
+          <span className="cover" aria-hidden="true">
+            <span className="trio-logo">TRIO<span>+</span></span>
+            <img src="/trio-home.webp" width="402" height="874" alt=""/>
+          </span>
+          <span className="project-title">TRIO+ <span>Game screens ↗</span></span>
+        </>}>
+        <TrioPreview/>
+      </Modal>
+      <p>A collection of party games for friends sharing one phone. Pass it around to make secret picks, guess answers, and keep score.</p>
+      <div className="tech">Progressive web app · Game logic</div>
+    </article>
+    <article>
       <Modal title="bspwm dotfiles" kind="linux" label="Explore my Linux desktop and dotfiles"
         trigger={<>
           <span className="cover">
             <img src="/screenshot.webp" width="1440" height="810" alt="Four terminals tiled on my Linux Mint desktop"/>
           </span>
-          <span className="project-title">bspwm dotfiles <span>↗</span></span>
+          <span className="project-title">bspwm dotfiles <span>Gallery ↗</span></span>
         </>}>
         <LinuxGallery/>
       </Modal>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 116" shape-rendering="crispEdges">
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path fill="#5034a3" opacity=".22" d="M0 0h8v8H0zM8 8h8v8H8z"/></pattern>
+    <path id="glint" d="M3 0h2v3h3v2H5v3H3V5H0V3h3z"/>
+    <path id="player" d="M3 0h8v2h2v2h1v9h-3v-2H9v2H5v-2H3v2H0V4h1V2h2z"/>
+    <g id="eyes" fill="#302152"><path d="M4 4h2v4H4zM9 4h2v4H9z"/></g>
+  </defs>
+  <path fill="#7658ce" d="M0 0h208v116H0z"/>
+  <path fill="#8661db" d="M0 0h208v16H0zM0 16h112v16H0z"/>
+  <path fill="#6140b8" d="M0 88h96v-8h112v36H0z"/>
+  <path fill="url(#grid)" d="M0 0h208v116H0z"/>
+  <g fill="#fff2b6"><use href="#glint" x="13" y="17"/><use href="#glint" x="94" y="64"/><use href="#glint" x="179" y="38"/><use href="#glint" x="24" y="84"/></g>
+  <path fill="#ffc642" d="M16 60h3v6h-3zM91 19h3v6h-3zM95 16h6v3h-6zM187 77h6v3h-6z"/>
+  <path fill="#ec9fff" d="M63 14h4v4h-4zM9 75h3v6H9zM83 87h3v6h-3zM34 9h3v4h-3z"/>
+  <g transform="translate(32 66)"><use href="#player" y="2" fill="#392278"/><use href="#player" fill="#fa9e94"/><use href="#eyes"/></g>
+  <g transform="translate(51 60)"><use href="#player" y="2" fill="#392278"/><use href="#player" fill="#ffe67e"/><use href="#eyes"/></g>
+  <g transform="translate(70 66)"><use href="#player" y="2" fill="#392278"/><use href="#player" fill="#84ebd9"/><use href="#eyes"/></g>
+</svg>

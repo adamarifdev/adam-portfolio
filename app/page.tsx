@@ -79,7 +79,7 @@ export default function Home() {
           <div className="details">
             <div>
               <p>I’m studying for a bachelor’s degree in software engineering at the University of Doha for Science and Technology. I’m especially interested in full-stack web development and automation.</p>
-              <p>I built <strong>TRIO+</strong>, a party game that friends can play on their phones in a browser. On my own computer, I like keeping my hands on the keyboard, which explains the Linux setup above.</p>
+              <p>For <strong>TRIO+</strong>, I wanted a group of friends to be able to play with just one phone. The tricky part was keeping each person’s answer hidden while the phone changed hands.</p>
             </div>
             <dl>
               <dt>Languages</dt><dd>TypeScript, JavaScript, Java, Python, SQL</dd>
