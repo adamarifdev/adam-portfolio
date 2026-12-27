@@ -24,6 +24,8 @@ export function Clock() {
 export function ThemeSwitch() {
   return <button className="switch" aria-label="Toggle light and dark mode" title="Switch theme" onClick={() => {
     const root = document.documentElement;
+    // Enable transitions only after the first intentional switch.
+    root.classList.add("theme-motion");
     root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
     try { localStorage.setItem("adam-theme", root.dataset.theme); } catch { /* Storage is optional. */ }
   }}>

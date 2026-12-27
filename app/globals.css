@@ -1,6 +1,14 @@
 @font-face{font-family:DM;src:url('/fonts/dm-400.woff') format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:DM;src:url('/fonts/dm-700.woff') format('woff');font-weight:700;font-display:swap}
 
+/* Animate the palette once at the root, including the colors used in SVGs. */
+@property --paper {syntax:"<color>";inherits:true;initial-value:#faf9f6}
+@property --ink {syntax:"<color>";inherits:true;initial-value:#22211f}
+@property --body {syntax:"<color>";inherits:true;initial-value:#504e4a}
+@property --soft {syntax:"<color>";inherits:true;initial-value:#69655f}
+@property --rule {syntax:"<color>";inherits:true;initial-value:#dcd9d1}
+@property --orange {syntax:"<color>";inherits:true;initial-value:#fa601e}
+@property --hover {syntax:"<color>";inherits:true;initial-value:#b93c09}
 :root {
   --paper:#faf9f6;
   --ink:#22211f;
@@ -43,8 +51,21 @@ nav {gap:36px;font-size:16px;letter-spacing:-.025em}
 nav a {padding:10px 0}
 .switch {position:relative;display:grid;place-items:center;width:44px;height:44px;margin:0 -10px 0 41px}
 .switch::before {content:"";width:1px;height:21px;background:var(--rule);position:absolute;left:-15px}
-.sun,[data-theme=dark] .moon {display:none}
-[data-theme=dark] .sun {display:block}
+.sun,.moon {transform-origin:12px 12px}
+.sun {opacity:0;transform:rotate(-75deg) scale(.4)}
+[data-theme=dark] .moon {opacity:0;transform:rotate(75deg) scale(.4)}
+[data-theme=dark] .sun {opacity:1;transform:rotate(0) scale(1)}
+
+@media (prefers-reduced-motion:no-preference) {
+  :root.theme-motion {
+    transition-property:--paper,--ink,--body,--soft,--rule,--orange,--hover;
+    transition-duration:340ms;
+    transition-timing-function:ease-in-out;
+  }
+  .theme-motion :is(.moon,.sun) {
+    transition:transform 340ms ease-in-out,opacity 240ms ease-in-out;
+  }
+}
 
 /* Introduction */
 .intro {display:grid;grid-template-columns:52% 48%;align-items:center;padding:clamp(72px,7.25vw,106px) 0 clamp(78px,7vw,105px)}
