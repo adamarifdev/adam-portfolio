@@ -1,24 +1,43 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AdminPreview, TrioPreview } from "./project-previews";
+import { AdminPreview, Screenshot, TrioPreview } from "./project-previews";
 
 export function Clock() {
+  const clock = useRef<HTMLTimeElement>(null);
   const [time, setTime] = useState("");
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat("en-GB", {
       timeZone: "Asia/Qatar", hour: "2-digit", minute: "2-digit", second: "2-digit"
     });
     const tick = () => setTime(formatter.format(new Date()));
-    tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => clearInterval(timer);
+    let timer: number | undefined;
+    let visible = true;
+    function sync() {
+      window.clearInterval(timer);
+      if (visible && !document.hidden) {
+        tick();
+        timer = window.setInterval(tick, 1000);
+      }
+    }
+    sync();
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    if (clock.current) observer.observe(clock.current);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+      window.clearInterval(timer);
+    };
   }, []);
   return <div className="location">
     <svg width="16" height="19" viewBox="0 0 12 14" fill="var(--orange)" aria-hidden="true">
       <path fillRule="evenodd" d="M3 0h6v1h2v2h1v5h-2v2H9v1H8v2H7v1H5v-1H4v-2H3v-1H2V8H0V3h1V1h2zM4 3v4h4V3z"/>
     </svg>
-    Doha, Qatar <span>/</span> <time>{time}</time>
+    Doha, Qatar <span>/</span> <time ref={clock}>{time}</time>
   </div>;
 }
 
@@ -44,10 +63,15 @@ function Modal({ trigger, title, children, label, kind }: {
   const [loaded, setLoaded] = useState(false);
   return <>
     <button className={"project-open " + kind} aria-label={label} aria-haspopup="dialog"
-      onClick={() => { setLoaded(true); modal.current?.showModal(); }}>
+      onClick={() => {
+        setLoaded(true);
+        modal.current?.showModal();
+        modal.current?.scrollTo(0, 0);
+      }}>
       {trigger}
     </button>
     <dialog ref={modal} className={kind === "linux" ? "gallery" : kind === "trio" ? "trio-dialog" : "overview"} aria-label={title}
+      onClose={() => setLoaded(false)}
       onClick={e => { if (e.target === e.currentTarget) modal.current?.close(); }}>
       <div className="panel">
         <div className="dialog-head">
@@ -86,8 +110,9 @@ export function Desktop() {
 function LinuxGallery() {
   const [terminals, setTerminals] = useState(true);
   return <>
-    <img className="capture" src={terminals ? "/screenshot.webp" : "/screenshot2.webp"}
-      alt={terminals ? "Four Kitty terminals tiled on Linux Mint" : "File manager, terminal and Firefox tiled on Linux Mint"}/>
+    <Screenshot className="desktop-screen" file={terminals ? "/screenshot.webp" : "/screenshot2.webp"}
+      alt={terminals ? "Four Kitty terminals tiled on Linux Mint" : "File manager, terminal and Firefox tiled on Linux Mint"}
+      width={1440} height={810} onSwipe={() => setTerminals(value => !value)}/>
     <div className="choices">
       <button aria-pressed={!terminals} onClick={() => setTerminals(false)}>Workspace</button>
       <button aria-pressed={terminals} onClick={() => setTerminals(true)}>Terminals</button>
@@ -103,7 +128,7 @@ export function Projects() {
       <Modal title="JamesAlgo" kind="james" label="Read about JamesAlgo"
         trigger={<>
           <span className="cover" aria-hidden="true">
-            <img src="/jamesalgo.svg" width="208" height="116" alt=""/>
+            <img loading="lazy" decoding="async" src="/jamesalgo.svg" width="208" height="116" alt=""/>
             <span className="wordmark">James<span>Algo</span></span>
           </span>
           <span className="project-title">JamesAlgo <span>Overview ↗</span></span>
@@ -123,7 +148,7 @@ export function Projects() {
       <Modal title="James Admin AI" kind="admin" label="Try the James Admin AI inbox demo"
         trigger={<>
           <span className="cover" aria-hidden="true">
-            <img src="/admin.svg" width="208" height="116" alt=""/>
+            <img loading="lazy" decoding="async" src="/admin.svg" width="208" height="116" alt=""/>
           </span>
           <span className="project-title">James Admin AI <span>Try demo ↗</span></span>
         </>}>
@@ -137,7 +162,7 @@ export function Projects() {
         trigger={<>
           <span className="cover" aria-hidden="true">
             <span className="trio-logo">TRIO<span>+</span></span>
-            <img src="/trio-home.webp" width="402" height="874" alt=""/>
+            <img loading="lazy" decoding="async" src="/trio-home.webp" width="402" height="874" alt=""/>
           </span>
           <span className="project-title">TRIO+ <span>Game screens ↗</span></span>
         </>}>
@@ -150,7 +175,7 @@ export function Projects() {
       <Modal title="bspwm dotfiles" kind="linux" label="Explore my Linux desktop and dotfiles"
         trigger={<>
           <span className="cover">
-            <img src="/screenshot.webp" width="1440" height="810" alt="Four terminals tiled on my Linux Mint desktop"/>
+            <img loading="lazy" decoding="async" src="/desktop-preview.webp" width="768" height="432" alt="Four terminals tiled on my Linux Mint desktop"/>
           </span>
           <span className="project-title">bspwm dotfiles <span>Gallery ↗</span></span>
         </>}>

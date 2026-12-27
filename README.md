@@ -12,4 +12,9 @@ Run `npm install` and `npm run dev` with Node.js 22 or newer. Use `npm run typec
 - Only the theme preference uses local storage. There are no external API calls.
 - DM Sans is locally hosted under the SIL Open Font License in public/fonts/OFL.txt.
 
-For a responsive check, test the header and dialogs at 320px and 390px, tablet widths and a desktop viewport, in both themes and with reduced motion enabled.
+## Mobile checks
+
+- Check portrait at 320px and 390px, landscape at 568×320 and 844×390, and a tablet at 768px. Verify that section links land below the sticky header and the page never scrolls sideways.
+- Open each project. Scroll the inbox and check that Close stays visible and returns you to the card. Try the template selector and match unanswered messages.
+- Swipe left and right on TRIO+ and Linux screenshots. Vertical gestures should scroll, swipes should change images, and taps should open the full-size image.
+- Check both themes and reduced motion. Confirm the full Linux screenshot loads only when opening its gallery.

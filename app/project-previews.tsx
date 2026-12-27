@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 const inbox = [
   { name: "Nora", message: "How do I join?", answered: false },
@@ -68,6 +68,35 @@ export function AdminPreview() {
   </div>;
 }
 
+// Keep vertical scrolling and pinch zoom native. A swipe must not open the link.
+export function Screenshot({ className, file, alt, width, height, onSwipe }: {
+  className: string; file: string; alt: string; width: number; height: number;
+  onSwipe: (step: number) => void;
+}) {
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const swiped = useRef(false);
+  return <a className={className + " screenshot"} href={file} target="_blank" rel="noopener noreferrer"
+    aria-label={"Open full size in a new tab. " + alt}
+    onPointerDown={e => {
+      swiped.current = false;
+      start.current = e.isPrimary && e.pointerType === "touch" ? { x: e.clientX, y: e.clientY } : null;
+    }}
+    onPointerCancel={() => { start.current = null; }}
+    onPointerUp={e => {
+      if (!start.current) return;
+      const dx = e.clientX - start.current.x;
+      const dy = e.clientY - start.current.y;
+      start.current = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(dy)) return;
+      swiped.current = true;
+      onSwipe(dx < 0 ? 1 : -1);
+    }}
+    onClick={e => { if (swiped.current && e.detail > 0) e.preventDefault(); }}>
+    <img src={file} alt={alt} width={width} height={height} decoding="async"/>
+    <span className="gesture-tip" aria-hidden="true">Swipe to browse · Tap to enlarge</span>
+  </a>;
+}
+
 const screens = [
   {
     name: "Home", file: "/trio-home.webp",
@@ -97,10 +126,8 @@ export function TrioPreview() {
           onClick={() => setIndex(i)}>{s.name}</button>)}
       </div>
     </div>
-    <a className="trio-screen" href={screen.file} target="_blank" rel="noopener noreferrer"
-      aria-label={"Open full-size " + screen.name + " screenshot in a new tab"}>
-      <img src={screen.file} alt={screen.alt} width="402" height="874"/>
-    </a>
+    <Screenshot className="trio-screen" file={screen.file} alt={screen.alt} width={402} height={874}
+      onSwipe={step => setIndex(i => (i + step + screens.length) % screens.length)}/>
     <div className="trio-caption">
       <p aria-live="polite">{screen.caption}</p>
       <a className="source" href={screen.file} target="_blank" rel="noopener noreferrer">Full size ↗</a>
