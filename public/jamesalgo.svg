@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 116" shape-rendering="crispEdges">
+  <title>Decorative gold candlesticks above a pixel mountain range</title>
+  <defs>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path fill="#dcb8ed" opacity=".09" d="M0 0h16v.45H0zM0 0h.45v16H0z"/>
+    </pattern>
+    <path id="star" fill="#ffe6a6" d="M2 0h1v2h2v1H3v2H2V3H0V2h2z"/>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path fill="#e08567" opacity=".35" d="M0 0h1v1H0zM2 2h1v1H2z"/>
+    </pattern>
+  </defs>
+  <path fill="#201e39" d="M0 0h208v116H0z"/>
+  <path fill="#302448" d="M0 53h208v63H0z"/>
+  <path fill="#442953" d="M0 65h208v51H0z"/>
+  <path fill="#703553" d="M0 76h208v40H0z"/>
+  <path fill="#a3484e" d="M0 87h208v29H0z"/>
+  <path fill="url(#grid)" d="M0 0h208v116H0z"/>
+  <path fill="url(#dots)" d="M0 64h208v2H0zM0 76h208v3H0zM0 87h208v5H0z"/>
+  <use href="#star" x="130" y="16"/>
+  <use href="#star" x="62" y="46"/>
+  <use href="#star" x="12" y="66"/>
+  <use href="#star" x="189" y="61"/>
+  <path fill="#efb48c" d="M12 9h1v1h-1zM75 10h1v1h-1zM114 41h1v1h-1zM143 7h1v1h-1zM105 16h1v1h-1zM34 49h1v1h-1zM182 12h1v1h-1zM85 42h1v1h-1zM169 19h1v1h-1zM81 60h1v1h-1zM48 6h1v1h-1z"/>
+  <path fill="#794055" d="M0 92h10v-4h5v-4h5v-4h5v2h4v3h6v3h10v-3h6v-4h4v-4h5v-4h4v3h6v5h5v3h8v6h10v-5h7v-4h7v4h6v5h9v-3h6v-5h6v-4h7v-4h7v-4h6v-4h6v5h5v4h5v4h6v5h7v4h7v-5h7v-5h6v-4h5v42H0z"/>
+  <path fill="#472944" d="M0 87h6v4h7v3h7v3h6v3h7v-4h5v-4h6v-4h4v-3h4v-4h6v3h6v3h4v4h7v3h6v5h8v-4h7v-3h5v-4h6v-4h7v-3h5v-4h4v-4h4v4h5v4h5v4h7v4h5v3h7v-3h8v-5h6v-4h7v-4h5v-4h5v-3h6v-4h5v4h5v5h5v42H0z"/>
+  <path fill="#241e37" d="M0 101h10v-3h7v4h8v3h12v3h9v-2h7v-4h6v-3h6v-4h6v3h6v4h5v3h7v4h12v-3h9v-3h6v-3h8v-3h7v-5h5v3h6v4h8v4h6v-3h8v-3h6v-4h6v-4h5v-4h8v-4h8v-4h6v-4h5v44H0z"/>
+  <!-- Decorative candlesticks, with no live market data or price scale. -->
+  <g fill="#ffb549">
+    <path d="M-2 82h6v15h-6zM0 78h2v23H0zM10 76h6v9h-6zM12 71h2v18h-2zM34 71h6v15h-6zM36 65h2v26h-2zM46 59h6v14h-6zM48 55h2v22h-2z"/>
+    <path d="M82 67h6v14h-6zM84 62h2v24h-2zM94 51h6v17h-6zM96 46h2v28h-2zM118 43h6v18h-6zM120 37h2v30h-2zM130 32h6v13h-6zM132 27h2v23h-2z"/>
+    <path d="M166 37h6v19h-6zM168 32h2v30h-2zM178 25h6v14h-6zM180 20h2v24h-2zM202 16h6v19h-6zM204 10h2v31h-2z"/>
+  </g>
+  <path fill="#fff0a6" d="M10 76h6v2h-6zM34 71h6v2h-6zM46 59h6v2h-6zM82 67h6v2h-6zM94 51h6v2h-6zM118 43h6v2h-6zM130 32h6v2h-6zM166 37h6v2h-6zM178 25h6v2h-6zM202 16h6v2h-6z"/>
+  <path fill="#f57669" d="M22 76h6v10h-6zM24 72h2v19h-2zM58 60h6v8h-6zM60 55h2v18h-2zM70 67h6v14h-6zM72 63h2v24h-2zM106 52h6v10h-6zM108 47h2v21h-2zM142 33h6v12h-6zM144 29h2v22h-2zM154 44h6v13h-6zM156 38h2v24h-2zM190 25h6v11h-6zM192 21h2v20h-2z"/>
+</svg>

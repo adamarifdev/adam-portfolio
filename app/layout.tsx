@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 const title = "Adam Arif — Software Engineering Student in Doha";
-const description = "I study software engineering at UDST in Doha. Try my pixel editor, explore my Linux desktop, or get in touch about internships.";
+const description = "I study software engineering at UDST in Doha. Explore JamesAlgo and my Linux desktop, or get in touch about internships.";
 
 export const metadata: Metadata = {
   title,
