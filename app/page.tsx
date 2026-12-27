@@ -1,76 +1,106 @@
+import { Clock, ThemeSwitch, Desktop, Projects } from "./interactive";
+
 const github = "https://github.com/adamarifdev";
-
-const projects = [
-  {
-    number: "01", type: "PERSONAL WEBSITE", title: "Adam Portfolio",
-    description: "A fast, responsive portfolio built around real projects, clear technical communication and accessible design.",
-    tags: ["Next.js", "TypeScript", "CSS", "Vercel"],
-    href: github + "/adam-portfolio", style: "portfolio"
-  },
-  {
-    number: "02", type: "LINUX / CONFIGURATION", title: "bspwm dotfiles",
-    description: "Personal configuration files for the bspwm window manager. An exploration of lightweight desktop environments and developer workflows.",
-    tags: ["Linux", "bspwm", "Configuration"],
-    href: github + "/dotfiles-bspwm", style: "terminal"
-  }
-];
-
-const interests = [
-  { n: "01", title: "Full-stack engineering", detail: "React, Next.js, TypeScript, Node.js and REST APIs" },
-  { n: "02", title: "Data & infrastructure", detail: "PostgreSQL, MongoDB, Git and cloud deployment" },
-  { n: "03", title: "Software fundamentals", detail: "Data structures, algorithms, systems design and operating systems" }
-];
-
-function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{diagonal ? <path d="M7 17 17 7M7 7h10v10"/> : <path d="M4 12h15m-6-6 6 6-6 6"/>}</svg>;
-}
+const linkedin = "https://www.linkedin.com/in/adamarifdev/";
+const email = "adamarif2805@gmail.com";
 
 function GithubIcon() {
-  return <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.09c-3.11.67-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.25.93.1-.73.39-1.22.71-1.5-2.48-.28-5.1-1.24-5.1-5.53 0-1.22.44-2.23 1.15-3.01-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.79 1.15 3.01 0 4.3-2.62 5.25-5.12 5.52.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>;
+  return <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.76-.24.76-.54v-2.09c-3.11.67-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.02-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.71 2.62 1.22 3.25.93.1-.73.39-1.22.71-1.5-2.48-.28-5.1-1.24-5.1-5.53 0-1.22.44-2.23 1.15-3.01-.11-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.07-1.15 3.07-1.15.62 1.54.23 2.68.12 2.96.72.78 1.15 1.79 1.15 3.01 0 4.3-2.62 5.25-5.12 5.52.4.35.76 1.03.76 2.08v3.07c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg>;
+}
+
+function Logo() {
+  return <a href="#top" aria-label="Adam Arif home" className="logo">
+    <svg width="56" height="30" viewBox="0 0 48 24" fill="currentColor" aria-hidden="true">
+      <path fillRule="evenodd" d="M0 23V8h3V5h3V2h6v3h3v3h3v15h-6v-6H6v6zm6-11h6V8H6zm15 11V8h3V5h3V2h6v3h3v3h3v15h-6v-6h-6v6zm6-11h6V8h-6z"/>
+      <path fill="var(--orange)" d="M42 17h6v6h-6z"/>
+    </svg>
+  </a>;
+}
+
+function Socials() {
+  return <div className="socials">
+    <a aria-label="GitHub profile" href={github} title="GitHub"><GithubIcon/></a>
+    <a aria-label="LinkedIn profile" href={linkedin} title="LinkedIn">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path fillRule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm1.5 9H7v11.5H3.5zm1.75-5.8a2.07 2.07 0 1 0 0 4.14 2.07 2.07 0 0 0 0-4.14zM9.5 9v11.5H13v-5.7c0-1.7.49-2.95 2.2-2.95 1.74 0 1.84 1.51 1.84 3.04v5.61h3.5v-6.32c0-3.15-.7-5.47-4.13-5.47-1.69 0-2.91.94-3.52 1.94V9z"/>
+      </svg>
+    </a>
+  </div>;
 }
 
 export default function Home() {
   return (
-    <>
+    <div className="wrap" id="top">
       <a className="skip" href="#main">Skip to content</a>
-      <header className="header wrap">
-        <a className="brand" href="#top" aria-label="Adam Arif home"><span className="mark">a<span>.</span></span><span>adam<span className="muted">arif</span></span></a>
-        <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-        <a className="nav-github" href={github} aria-label="Adam Arif on GitHub"><GithubIcon/><span>GitHub</span><Arrow diagonal/></a>
+      <header>
+        <Logo/>
+        <nav aria-label="Main navigation">
+          <a href="#work">Projects</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <ThemeSwitch/>
       </header>
-      <main id="main" className="wrap">
-        <section className="hero" id="top" aria-labelledby="intro">
-          <div className="hero-copy">
-            <div className="eyebrow"><span className="status-dot"/> SOFTWARE ENGINEERING STUDENT</div>
-            <h1 id="intro">Hi, I’m Adam<span className="accent">.</span><br/><span className="hero-sub">I build for the<br className="desktop-break"/> real world.</span></h1>
-            <p>Software engineering student in Qatar with a focus on full-stack development, practical tools and building software that is useful, reliable and easy to use.</p>
-            <div className="actions"><a className="btn primary" href="#work">Explore my work <Arrow/></a><a className="btn secondary" href={github}><GithubIcon/> GitHub profile</a></div>
+      <main id="main">
+        <section aria-labelledby="name" className="intro">
+          <div className="bio">
+            <Clock/>
+            <h1 id="name">Adam Arif<span>.</span></h1>
+            <p>I’m a <strong>software engineering student</strong> at UDST. I build web apps, make games, and tinker with Linux.</p>
+            <div className="actions">
+              <a className="primary" href="#work">View projects
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
+              </a>
+              <Socials/>
+            </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-top"><span><i/> <i/> <i/></span><span>adam.dev / workspace</span></div>
-            <div className="art-code"><span className="comment">// a little about me</span><br/><span className="purple">const</span> developer = {"{"}<br/>  name: <span className="green">"Adam Arif"</span>,<br/>  focus: [<br/>    <span className="green">"Engineering"</span>,<br/>    <span className="green">"Building"</span>,<br/>    <span className="green">"Learning"</span><br/>  ],<br/>  curious: <span className="purple">true</span><br/>{"}"};<br/><br/><span className="comment">// always a work in progress</span><span className="cursor">▎</span></div>
-            <div className="art-bottom"><span><span className="status-dot"/> ready to build</span><span>UTF-8 &nbsp; / &nbsp; TS</span></div>
+          <Desktop/>
+        </section>
+        <section id="work" aria-labelledby="work-title">
+          <h2 id="work-title">
+            <svg aria-hidden="true" width="31" height="27" viewBox="0 0 16 14">
+              <path fill="currentColor" d="M0 1h6v1h1v1h8v2h1v3h-1v3h-1v2H0z"/>
+              <path fill="#ff843c" d="M1 2h4v1h1v1h8v1H3v2H2v3H1z"/>
+              <path fill="#ff6b24" d="M4 6h11v2h-1v2h-1v2H2v-2h1V8h1z"/>
+              <path fill="#ffb86e" d="M4 6h11v1H4z"/>
+            </svg>
+            Selected projects
+          </h2>
+          <Projects/>
+        </section>
+        <section id="about" aria-labelledby="about-title" className="about">
+          <h2 id="about-title">
+            <svg width="27" height="27" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+              <path d="M4 0h6v1h1v5h-1v1H4V6H3V1h1zM2 8h10v1h1v2h1v3H0v-3h1V9h1z"/>
+              <path fill="var(--orange)" d="M3 9h8v1h1v2h1v1H1v-1h1v-2h1z"/>
+            </svg>
+            About me
+          </h2>
+          <div className="details">
+            <div>
+              <p>I’m studying for a bachelor’s degree in software engineering at the University of Doha for Science and Technology. I’m especially interested in full-stack web development and automation.</p>
+              <p>I built <strong>TRIO+</strong>, a party game that friends can play on their phones in a browser. On my own computer, I like keeping my hands on the keyboard, which explains the Linux setup above.</p>
+            </div>
+            <dl>
+              <dt>Languages</dt><dd>TypeScript, JavaScript, Java, Python, SQL</dd>
+              <dt>Web</dt><dd>React, Next.js, Node.js, Express</dd>
+              <dt>Data</dt><dd>PostgreSQL, MongoDB, Supabase</dd>
+              <dt>Tools</dt><dd>Git, Linux, Vercel</dd>
+            </dl>
           </div>
-          <div className="hero-meta"><span>BASED IN QATAR</span><span className="meta-line"/><span>DEVELOPING SINCE UNIVERSITY</span></div>
         </section>
-        <section className="section" id="work" aria-labelledby="work-title">
-          <div className="section-heading"><div><p className="kicker"><span>01 /</span> SELECTED WORK</p><h2 id="work-title">Things I’m building<span className="accent">.</span></h2></div><a className="text-link" href={github}>View GitHub <Arrow diagonal/></a></div>
-          <div className="project-grid">
-            {projects.map((p) => <article className="project" key={p.title}>
-              <div className={"project-art "+p.style} aria-hidden="true"><span className="art-index">PROJECT / {p.number}</span>
-                {p.style === "portfolio" ? <div className="mock-site"><div className="mock-bar"><b>a.</b><span>WORK &nbsp; ABOUT</span></div><div className="mock-content"><span>HELLO, WORLD.</span><strong>Build.<br/>Learn.<br/>Repeat<span className="accent">.</span></strong><div className="mock-button"/></div></div> : <div className="mock-terminal"><div className="mock-bar"><span>● ● ●</span><span>~/.config/bspwm</span></div><div><span className="green">adam@linux</span> <span className="comment">~</span> $ ls<br/>bspwm/ &nbsp; sxhkd/<br/><span className="green">adam@linux</span> <span className="comment">~</span> $ <span className="cursor">▎</span></div></div>}
-              </div>
-              <div className="project-content"><span className="project-type">{p.type}</span><h3><a href={p.href}>{p.title} <Arrow diagonal/></a></h3><p>{p.description}</p><div className="tags">{p.tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>
-            </article>)}
-          </div>
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <div><h2 id="contact-title">Get in touch</h2>
+          <p>I’m looking for a software engineering internship.</p></div>
+          <a href={"mailto:" + email}>{email} <span aria-hidden="true">↗</span></a>
         </section>
-        <section className="section about" id="about" aria-labelledby="about-title">
-          <div><p className="kicker"><span>02 /</span> ABOUT ME</p><h2 id="about-title">Learning by<br/>building<span className="accent">.</span></h2><p>I’m pursuing a bachelor’s degree in Software Engineering at the University of Doha for Science and Technology (UDST). I enjoy understanding how things work, solving problems and turning ideas into working applications.</p><p>I’m interested in software engineering internships and opportunities to grow as a developer.</p><div className="education"><span className="status-dot"/><div><strong>University of Doha for Science and Technology</strong><small>Bachelor’s degree · Software Engineering</small></div></div></div>
-          <div className="skills"><p className="kicker">TECHNICAL FOCUS</p>{interests.map(i=><div className="skill" key={i.n}><span className="skill-no">{i.n}</span><div><h3>{i.title}</h3><p>{i.detail}</p></div></div>)}</div>
-        </section>
-        <section className="contact" id="contact" aria-labelledby="contact-title"><div><p className="kicker"><span>03 /</span> GET IN TOUCH</p><h2 id="contact-title">Let’s build<br/>something<span className="accent">.</span></h2><p>Interested in collaborating or discussing software engineering opportunities? Find me on GitHub.</p></div><a className="btn primary" href={github}><GithubIcon/> Connect on GitHub <Arrow diagonal/></a></section>
       </main>
-      <footer className="footer wrap"><span>© {new Date().getFullYear()} Adam Arif</span><span>Designed for the web. Built with Next.js.</span><a href="#top">Back to top ↑</a></footer>
-    </>
+      <footer>
+        <span>© {new Date().getFullYear()} Adam Arif</span>
+        <a href={github + "/adam-portfolio"}>Site source ↗</a>
+        <Socials/>
+        <a href="#top">Back to top ↑</a>
+      </footer>
+    </div>
   );
 }
