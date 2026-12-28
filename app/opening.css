@@ -1,0 +1,73 @@
+.opening,.reset-label {display:none}
+@media (prefers-reduced-motion:reduce){
+  .play-label {display:none}
+  .reset-label {display:inline}
+}
+@media (prefers-reduced-motion:no-preference){
+  html[data-opening] .opening {
+    display:grid;position:fixed;inset:0;z-index:10;overflow:hidden;isolation:isolate;
+    color:#fff4db;cursor:pointer;user-select:none;touch-action:manipulation;
+    --size:min(94vw,75svh,740px);
+  }
+  html[data-opening] .machine :is(img,canvas) {visibility:hidden}
+  html[data-opening=ready] .opening canvas {background:url('/assembly.png') center / contain no-repeat}
+  .night {
+    position:absolute;inset:0;opacity:var(--fade,1);overflow:hidden;
+    background:radial-gradient(ellipse 65% 40% at 50% 88%,#fb874f8c,transparent 100%),
+      linear-gradient(#10122b,#242245 44%,#664368 66%,#fe8853 85%,#342846 85%);
+  }
+  .night::after {
+    content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(transparent 0 3px,#16102718 3px 4px);
+  }
+  .opening canvas {
+    width:var(--size);height:auto;image-rendering:pixelated;transform-origin:0 0;
+    position:absolute;left:calc(50% - var(--size)/2);top:calc(58% - var(--size)*.37);
+  }
+  .intro-name {
+    position:absolute;top:calc(58% - var(--size)*.34 - 3svh);left:50%;
+    width:min(74vw,59svh,580px);transform:translate(-50%,-100%);text-align:center;
+    animation:name-rise .56s cubic-bezier(.2,.74,.27,1) both;
+  }
+  .intro-name svg {width:100%;filter:drop-shadow(0 4px #ad534e) drop-shadow(0 6px #13112d)}
+  .intro-name div {
+    display:flex;align-items:center;justify-content:center;gap:1em;margin-top:clamp(17px,3svh,30px);
+    font:clamp(10px,1.5svh,15px)/1.25 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    white-space:nowrap;animation:reveal-type .64s steps(33,end) .16s both;
+  }
+  .intro-name i {width:.42em;height:.42em;background:#ffa166}
+  .intro-links {
+    position:absolute;top:calc(18px + env(safe-area-inset-top));left:max(5%,env(safe-area-inset-left));
+    right:max(5%,env(safe-area-inset-right));display:flex;gap:18px;font:14px var(--mono);opacity:var(--fade,1);
+  }
+  .intro-links :is(a,button) {min-height:44px;min-width:44px;display:inline-flex;align-items:center}
+  .intro-links button {margin-left:auto;gap:9px;border:1px solid #fff4db55;padding-inline:14px;border-radius:6px}
+  .intro-links button span {font-size:20px;color:#ff9a59}
+  .intro-links :is(a,button):hover {color:#ffb371}
+  .stars {
+    position:absolute;inset:0 0 19%;background:url('/stars.svg') center / 560px auto repeat;
+    mask-image:linear-gradient(black 60%,transparent);animation:drift 3s linear both;
+  }
+  .shore {
+    position:absolute;inset:0;
+    background:url('/doha.svg') center bottom / max(100%,95svh) 42% no-repeat;
+    animation:city-rise .9s cubic-bezier(.2,.7,.26,1) both;
+  }
+  @keyframes name-rise {from {opacity:0;translate:0 14px;clip-path:inset(0 0 100%)} to {clip-path:inset(0 0 -20px)}}
+  @keyframes reveal-type {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+  @keyframes drift {to {transform:translateY(-26px)}}
+  @keyframes city-rise {from {transform:translateY(12%)}}
+}
+@media(max-width:600px){
+  .intro-name div {font-size:clamp(8px,2.5vw,12px);letter-spacing:.07em;gap:.65em}
+  .intro-links {font-size:12px;gap:12px}
+  .intro-links button {padding-inline:10px}
+}
+@media(max-height:520px) and (orientation:landscape) and (prefers-reduced-motion:no-preference){
+  html[data-opening] .opening {--size:min(44vw,88svh)}
+  .opening canvas {left:calc(73% - var(--size)/2);top:calc(53% - var(--size)*.37)}
+  .intro-name {left:26%;top:50%;transform:translate(-50%,-50%);width:39vw}
+  .intro-name div {font-size:1.42vw;letter-spacing:0}
+  .intro-links {top:env(safe-area-inset-top);font-size:12px}
+  .intro-links button {border:none}
+}

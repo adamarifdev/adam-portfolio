@@ -11,7 +11,7 @@ I wanted people to try my work on a phone without signing into a private product
 - [TRIO+](https://adamarif.vercel.app/work/trio) includes a three-player sample round. A neutral handoff hides the previous answer. The gallery shows original v7 screens.
 - [Linux](https://adamarif.vercel.app/work/bspwm) demonstrates directional focus with H, J, K and L. The key handler stays inside the demo to avoid capturing shortcuts elsewhere.
 - The workstation uses an orthographic projection and a depth buffer in a 224 × 166 canvas. Rendering on interaction keeps the scene idle between movements and occasional blinks. A small PNG covers first paint and browsers without canvas.
-- The startup runs inside the monitor once per tab, with replay and skip controls. Reduced motion skips the boot sequence. Session storage remembers startup and local storage remembers the palette.
+- The 2.2-second intro assembles the same 3D model over a pixel skyline of Doha, then moves it into the homepage using the live canvas bounds. It plays on the first homepage visit per tab and on refresh. Deep links, history navigation and reduced motion bypass it. Visitors can skip, replay, jump to Projects or download the CV.
 - DM Sans is locally hosted under the SIL Open Font License in public/fonts/OFL.txt.
 
 ## Development
