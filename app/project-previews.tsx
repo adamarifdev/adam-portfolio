@@ -134,3 +134,18 @@ export function TrioPreview() {
     </div>
   </div>;
 }
+
+export function LinuxGallery() {
+  const [terminals, setTerminals] = useState(true);
+  return <>
+    <Screenshot className="desktop-screen" file={terminals ? "/screenshot.webp" : "/screenshot2.webp"}
+      alt={terminals ? "Four Kitty terminals tiled on Linux Mint" : "File manager, terminal and Firefox tiled on Linux Mint"}
+      width={1440} height={810} onSwipe={() => setTerminals(value => !value)}/>
+    <div className="choices">
+      <button aria-pressed={!terminals} onClick={() => setTerminals(false)}>Workspace</button>
+      <button aria-pressed={terminals} onClick={() => setTerminals(true)}>Terminals</button>
+    </div>
+    <p>I use bspwm to tile windows, Polybar for the status bar, and sxhkd for keyboard shortcuts. On my setup, Super + Enter opens Kitty and Super + H, J, K or L moves focus between windows.</p>
+    <a className="source" href="https://github.com/adamarifdev/dotfiles-bspwm">View dotfiles on GitHub ↗</a>
+  </>;
+}
